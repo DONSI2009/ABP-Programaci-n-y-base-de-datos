@@ -11,3 +11,13 @@ La ausencia de una clasificación clara y segmentada en los catálogos digitales
 Solución Propuesta
 
 Se propone el desarrollo de una aplicación web en Django bajo el patrón arquitectónico MVT (Model–View–Template) que centraliza y optimiza la exploración y compra de fragancias mediante una arquitectura de navegación segmentada en tres módulos principales: Perfumes Femeninos, Perfumes Masculinos y Promociones. De este modo, el usuario accede directamente a la categoría de su interés desde el menú principal, consulta fichas técnicas detalladas de cada fragancia y agiliza su decisión de compra mediante consultas dinámicas a la base de datos relacional.
+
+## Diagrama de arquitectura cliente-servidor (navegador ↔ Django ↔ BD)
+
+```mermaid
+flowchart LR
+    A["Navegador Web (Cliente)"] -->|1. Petición HTTP / Formularios| B["Servidor Django (Python / MVT)"]
+    B -->|2. Consultas y escrituras ORM| C[("Base de Datos SQLite (db.sqlite3)")]
+    C -->|3. Registros y datos| B
+    B -->|4. Respuesta HTML + archivos estáticos| A
+
