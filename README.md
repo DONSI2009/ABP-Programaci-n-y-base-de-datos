@@ -21,3 +21,27 @@ flowchart LR
     C -->|3. Registros y datos| B
     B -->|4. Respuesta HTML + archivos estáticos| A
 
+```
+
+## Características claves del sitio
+* **Catálogo de perfumes:** Visualización general, vista detallada por fragancia y secciones filtradas por categoría (Perfumes Femeninos y Perfumes Masculinos).
+* **Promociones:** Módulo dedicado a gestionar y mostrar ofertas activas.
+* **Reseñas:** Módulo para almacenar y mostrar opiniones de los usuarios sobre las fragancias.
+* **Persistencia de datos:** Gestión dinámica mediante el ORM de Django y base de datos SQLite (`db.sqlite3`).
+
+## Diagrama del patrón MVT (Model-View-Template)
+
+```mermaid
+flowchart TD
+    U["Usuario / Navegador"] -->|Petición HTTP / URL| URLs["urls.py (catalogo / promociones / reseñas)"]
+    URLs -->|Enruta a| V["View (views.py)"]
+    V -->|Solicita / guarda datos| M["Model (models.py)"]
+    M <-->|Lee / escribe| DB[("Base de Datos")]
+    M -->|Devuelve objetos| V
+    V -->|Envía contexto| T["Template (*.html)"]
+    T -->|Renderiza HTML final| V
+    V -->|Respuesta HTTP| U
+```
+
+* **Flujo de una petición:** El navegador envía una solicitud HTTP a una URL (`urls.py`), que la redirige a su vista correspondiente (`views.py`). La vista consulta o guarda información en la base de datos mediante el modelo (`models.py`), inserta los datos en la plantilla HTML (`templates/*.html`) y devuelve la página final al navegador.
+
