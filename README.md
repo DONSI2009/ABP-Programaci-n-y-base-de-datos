@@ -17,7 +17,7 @@ Se propone el desarrollo de una aplicación web en Django bajo el patrón arquit
 ```mermaid
 flowchart TD
     A["Navegador (Cliente)"] -->|1. Petición HTTP| B["Servidor Django"]
-    B -->|2. Consulta ORM| C[("Base de datos (Perfumeria)")]
+    B -->|2. Consulta ORM| C[("Base de datos (API Perfumeria)")]
     C -->|3. Datos| B
     B -->|4. HTML + estáticos| A
 
