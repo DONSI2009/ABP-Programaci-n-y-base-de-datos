@@ -15,11 +15,11 @@ Se propone el desarrollo de una aplicación web en Django bajo el patrón arquit
 ## Diagrama de arquitectura cliente-servidor (navegador ↔ Django ↔ BD)
 
 ```mermaid
-flowchart LR
-    A["Navegador Web (Cliente)"] -->|1. Petición HTTP / Formularios| B["Servidor Django (Python / MVT)"]
-    B -->|2. Consultas y escrituras ORM| C[("Base de Datos SQLite (db.sqlite3)")]
-    C -->|3. Registros y datos| B
-    B -->|4. Respuesta HTML + archivos estáticos| A
+flowchart TD
+    A["Navegador (Cliente)"] -->|1. Petición HTTP| B["Servidor Django"]
+    B -->|2. Consulta ORM| C[("SQLite (db.sqlite3)")]
+    C -->|3. Datos| B
+    B -->|4. HTML + estáticos| A
 
 ```
 
